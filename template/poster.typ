@@ -270,32 +270,42 @@
 // `cols: 2` for a compact 2×2 block that fits in a one-third column.
 #let stat-row(
   ..items, label: none, fill: auto, cols: auto,
-  value-size: auto, inset: 24pt, row-gutter: 22pt,
+  value-size: auto, inset: 24pt, row-gutter: 22pt, label-side: false,
 ) = context {
   let t = palette()
   let cells = items.pos()
   let ncol = if cols == auto { cells.len() } else { cols }
   let vsize = if value-size == auto { scale.stat } else { value-size }
+  let stats = grid(
+    columns: (1fr,) * ncol,
+    column-gutter: 26pt,
+    row-gutter: row-gutter,
+    ..cells.map(c => {
+      stack(
+        spacing: 7pt,
+        box(text(fill: t.ink, size: vsize, weight: 800, font: (fonts.display, fonts.text))[#c.value]),
+        text(fill: t.muted, size: scale.stat-label, weight: "medium")[#c.label],
+      )
+    }),
+  )
   block(
     width: 100%,
     fill: if fill == auto { t.surface-2 } else { fill },
     inset: inset,
     radius: 18pt,
     stroke: 1pt + t.border,
-    {
-      if label != none { eyebrow(label); v(0.55 * inset) }
+    if label != none and label-side {
+      // descriptor sits in its own left column -> saves vertical space
       grid(
-        columns: (1fr,) * ncol,
-        column-gutter: 26pt,
-        row-gutter: row-gutter,
-        ..cells.map(c => {
-          stack(
-            spacing: 7pt,
-            box(text(fill: t.ink, size: vsize, weight: 800, font: (fonts.display, fonts.text))[#c.value]),
-            text(fill: t.muted, size: scale.stat-label, weight: "medium")[#c.label],
-          )
-        }),
+        columns: (auto, 1fr),
+        column-gutter: 30pt,
+        align: (left + horizon, left + horizon),
+        box(width: 118pt, eyebrow(label)),
+        stats,
       )
+    } else {
+      if label != none { eyebrow(label); v(0.55 * inset) }
+      stats
     },
   )
 }

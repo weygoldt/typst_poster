@@ -45,9 +45,10 @@
   stat-row(
     label: "Dataset at a glance",
     cols: 2,
+    label-side: true,
     value-size: 30pt,
-    inset: 20pt,
-    row-gutter: 13pt,
+    inset: 22pt,
+    row-gutter: 16pt,
     (value: [≈70],    label: "rec. days"),
     (value: [≈14 TB], label: "raw data"),
     (value: [8+8],    label: "grids / lines"),
@@ -82,13 +83,13 @@
 // ============================= RESULTS ======================================
 = Results
 
-#align(center, box(width: 74%, grid(
-  columns: (1fr, 1fr),
-  column-gutter: 40pt,
+#align(center, box(width: 92%, grid(
+  columns: (1.42fr, 1fr),
+  column-gutter: 44pt,
   align: top,
   // LEFT: the combined day-vs-night vertical space-use figure (results hero)
   figure-card(
-    image("figures/spaceuse_vert.svg"),
+    image("figures/spaceuse_vert_subset.svg"),
     caption: cap[Space use, day vs night.][Eel density concentrates across a confluence at night, ≈3× denser than midday, and disperses by day.],
   ),
   // RIGHT: the three supporting plots, stacked
