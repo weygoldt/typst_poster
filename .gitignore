@@ -1,0 +1,6 @@
+# transient build artifacts (keep poster.pdf and preview.png tracked)
+measure.pdf
+preview_hi.png
+
+# transient multi-page render dir
+preview/
