@@ -19,7 +19,7 @@
     "MPEG, Belém",
   ),
   hero: image("figures/hero_crop.png"),
-  hero-height: 196mm,
+  hero-height: 240mm,
   title-width: 52%,
   footer-left: [ICN 2026 · Principles of communication in social groups],
   footer-right: [patrick.weygoldt\@uni-tuebingen.de · #hl[eeltracker]],
@@ -83,36 +83,44 @@
 // ============================= RESULTS ======================================
 = Results
 
-#align(center, box(width: 92%, grid(
-  columns: (1.42fr, 1fr),
-  column-gutter: 44pt,
+// feature row: space-use heatmap + community (larger)
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 40pt,
   align: top,
-  // LEFT: the combined day-vs-night vertical space-use figure (results hero)
   figure-card(
-    image("figures/spaceuse_vert_subset.svg"),
-    caption: cap[Space use, day vs night.][Eel density concentrates across a confluence at night, ≈3× denser than midday, and disperses by day.],
+    image("figures/spaceuse_single.svg"),
+    caption: cap[Space use, day vs night.][Localised eel density concentrates across a confluence at night, ≈3× denser than midday.],
   ),
-  // RIGHT: the three supporting plots, stacked
-  {
-    figure-card(
-      image("figures/community_dark.svg"),
-      caption: cap[Structured community.][Eels lead confluence mouths; wave-fish upstream.],
-    )
-    v(10pt)
-    figure-card(
-      image("figures/hunting_diel_dark.svg"),
-      caption: cap[Nocturnal & crepuscular.][Volleys peak at dusk and through the night.],
-    )
-    v(10pt)
-    figure-card(
-      image("figures/group_size_dark.svg"),
-      caption: cap[Groups, not singletons.][Eels co-occur at confluence mouths.],
-    )
-  },
-)))
+  figure-card(
+    image("figures/community_dark.svg"),
+    caption: cap[Structured community.][Eels lead confluence mouths; wave-fish upstream.],
+  ),
+)
+
+#v(42pt)
+
+// supporting row: three plots
+#grid(
+  columns: (1fr, 1fr, 1fr),
+  column-gutter: 40pt,
+  align: top,
+  figure-card(
+    image("figures/hunting_diel_dark.svg"),
+    caption: cap[Nocturnal & crepuscular.][Volleys peak at dusk and through the night.],
+  ),
+  figure-card(
+    image("figures/group_size_dark.svg"),
+    caption: cap[Groups, not singletons.][Eels co-occur at confluence mouths.],
+  ),
+  figure-card(
+    image("figures/community_dark.svg"),
+    caption: cap[Placeholder.][A fifth result plot goes here.],
+  ),
+)
 
 // ===================== TAKE-HOME + REFERENCES (two columns) =================
-#v(6pt)
+#v(40pt)
 
 #grid(
   columns: (1.2fr, 1fr),

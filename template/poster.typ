@@ -124,7 +124,7 @@
 
   // Big beat BEFORE a header (separates sections); tight gap AFTER it
   // (couples the header to its content).
-  block(width: 100%, above: 0.6em, below: 0.26em, {
+  block(width: 100%, above: 1.6em, below: 0.34em, {
     grid(
       columns: (auto, 1fr),
       align: (left + horizon, left + horizon),
@@ -526,7 +526,7 @@
   // --- render ---
   __hero(title, subtitle, authors, affiliations, hero, hero-height, side, t, title-width)
 
-  block(width: 100%, inset: (x: side, top: 15pt, bottom: 12pt), {
+  block(width: 100%, inset: (x: side, top: 22pt, bottom: 14pt), {
     body
   })
 
