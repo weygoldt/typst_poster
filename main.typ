@@ -19,7 +19,7 @@
     "MPEG, Belém",
   ),
   hero: image("figures/hero_crop.png"),
-  hero-height: 240mm,
+  hero-height: 196mm,
   title-width: 52%,
   footer-left: [ICN 2026 · Principles of communication in social groups],
   footer-right: [patrick.weygoldt\@uni-tuebingen.de · #hl[eeltracker]],
@@ -31,15 +31,7 @@
 #grid(
   columns: (1fr, 1fr, 1fr),
   column-gutter: 40pt,
-  align: top,
-  stat-row(
-    label: "Dataset at a glance",
-    cols: 2,
-    (value: [≈70],    label: "rec. days"),
-    (value: [≈14 TB], label: "raw data"),
-    (value: [8+8],    label: "grids / lines"),
-    (value: [16],     label: "sites"),
-  ),
+  align: horizon,
   [
     Electric eels (#emph[Electrophorus voltai]) are iconic Neotropical predators
     #cite(<desantana2019>), yet long assumed solitary — despite reports of
@@ -50,6 +42,17 @@
     discharges (EODs) #cite(<catania2019>), plus software that localises fish
     beyond the arrays across #hl[≈70 cumulative days].
   ],
+  stat-row(
+    label: "Dataset at a glance",
+    cols: 2,
+    value-size: 30pt,
+    inset: 20pt,
+    row-gutter: 13pt,
+    (value: [≈70],    label: "rec. days"),
+    (value: [≈14 TB], label: "raw data"),
+    (value: [8+8],    label: "grids / lines"),
+    (value: [16],     label: "sites"),
+  ),
 )
 
 // ============================= METHODS ======================================
@@ -84,43 +87,37 @@
 // ============================= RESULTS ======================================
 = Results
 
-#align(center, box(width: 86%, grid(
-  columns: (1fr, 1fr, 1fr),
-  column-gutter: 40pt,
-  align: top,
-  figure-card(
-    image("figures/community_dark.svg"),
-    caption: cap[Structured community.][Eels lead confluence mouths; wave-fish upstream.],
-  ),
-  figure-card(
-    image("figures/hunting_diel_dark.svg"),
-    caption: cap[Nocturnal & crepuscular.][Volleys peak at dusk and through the night.],
-  ),
-  figure-card(
-    image("figures/group_size_dark.svg"),
-    caption: cap[Groups, not singletons.][Eels co-occur at confluence mouths.],
-  ),
-)))
-
-#v(7pt)
-
-// the day/night space-use maps are the results hero — half the poster each
-#grid(
+#align(center, box(width: 74%, grid(
   columns: (1fr, 1fr),
   column-gutter: 40pt,
+  align: top,
+  // LEFT: the combined day-vs-night vertical space-use figure (results hero)
   figure-card(
-    image("figures/spaceuse_night_dark.svg"),
-    caption: cap[Space use — night.][Density concentrates across a confluence — ≈3× denser than midday.],
+    image("figures/spaceuse_vert_dark.svg"),
+    caption: cap[Space use — day vs night.][Eel density concentrates across a
+      confluence at night — ≈3× denser than midday — and disperses by day.],
   ),
-  figure-card(
-    image("figures/spaceuse_day_dark.svg"),
-    caption: cap[Space use — day.][Aggregation loosens and disperses with the
-      diel cycle.],
-  ),
-)
+  // RIGHT: the three supporting plots, stacked
+  {
+    figure-card(
+      image("figures/community_dark.svg"),
+      caption: cap[Structured community.][Eels lead confluence mouths; wave-fish upstream.],
+    )
+    v(10pt)
+    figure-card(
+      image("figures/hunting_diel_dark.svg"),
+      caption: cap[Nocturnal & crepuscular.][Volleys peak at dusk and through the night.],
+    )
+    v(10pt)
+    figure-card(
+      image("figures/group_size_dark.svg"),
+      caption: cap[Groups, not singletons.][Eels co-occur at confluence mouths.],
+    )
+  },
+)))
 
 // ============================ TAKE-HOME =====================================
-#v(6pt)
+#v(4pt)
 
 #take-home(
   (title: [Diverse nocturnal community],
@@ -134,7 +131,7 @@
 )
 
 // ============================ REFERENCES ====================================
-#v(6pt)
+#v(4pt)
 
 #grid(
   columns: (1.5fr, 1fr),

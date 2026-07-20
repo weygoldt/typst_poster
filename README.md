@@ -101,8 +101,9 @@ All are exported from `template/poster.typ`.
   usually you just write `= Title` and let the show-rule call it.
 - `#subhead[Title]` — lighter heading inside a card/column.
 - `#stat-row(label: "…", (value: [≈70], label: "days"), …)` — the "at a glance"
-  keynote number strip. (Note: in Typst markup `~` is a non-breaking space — use
-  `≈` or a literal `#"~70"` for a tilde.)
+  keynote number strip. `cols:` sets stats-per-row (e.g. `cols: 2` for a compact
+  2×2 block in a narrow column); `value-size:` / `inset:` shrink it further.
+  (Note: in Typst markup `~` is a non-breaking space — use `≈` or `#"~70"` for a tilde.)
 - `#figure-card(image(..), caption: cap[Lead.][rest.])` — a figure with a caption
   below. **Bare by default** (no panel — the figure sits on the canvas), which
   suits dark-background figures on the dark poster. The image fills the available

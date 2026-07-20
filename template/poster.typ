@@ -124,7 +124,7 @@
 
   // Big beat BEFORE a header (separates sections); tight gap AFTER it
   // (couples the header to its content).
-  block(width: 100%, above: 0.82em, below: 0.28em, {
+  block(width: 100%, above: 0.6em, below: 0.26em, {
     grid(
       columns: (auto, 1fr),
       align: (left + horizon, left + horizon),
@@ -233,7 +233,7 @@
 // A key point with an accent-bold lead term (Methods-style list item).
 #let keypoint(lead, body) = context {
   let t = palette()
-  block(below: 0.74em, {
+  block(below: 0.58em, {
     text(fill: t.ink, weight: 700)[#lead]
     h(0.4em)
     text(fill: t.body)[#body]
@@ -268,26 +268,30 @@
 // -----------------------------------------------------------------------------
 // `cols` sets how many stats sit per row (default: all on one row). Use
 // `cols: 2` for a compact 2×2 block that fits in a one-third column.
-#let stat-row(..items, label: none, fill: auto, cols: auto) = context {
+#let stat-row(
+  ..items, label: none, fill: auto, cols: auto,
+  value-size: auto, inset: 24pt, row-gutter: 22pt,
+) = context {
   let t = palette()
   let cells = items.pos()
   let ncol = if cols == auto { cells.len() } else { cols }
+  let vsize = if value-size == auto { scale.stat } else { value-size }
   block(
     width: 100%,
     fill: if fill == auto { t.surface-2 } else { fill },
-    inset: 24pt,
-    radius: 20pt,
+    inset: inset,
+    radius: 18pt,
     stroke: 1pt + t.border,
     {
-      if label != none { eyebrow(label); v(15pt) }
+      if label != none { eyebrow(label); v(0.55 * inset) }
       grid(
         columns: (1fr,) * ncol,
         column-gutter: 26pt,
-        row-gutter: 22pt,
+        row-gutter: row-gutter,
         ..cells.map(c => {
           stack(
-            spacing: 9pt,
-            box(text(fill: t.ink, size: scale.stat, weight: 800, font: (fonts.display, fonts.text))[#c.value]),
+            spacing: 7pt,
+            box(text(fill: t.ink, size: vsize, weight: 800, font: (fonts.display, fonts.text))[#c.value]),
             text(fill: t.muted, size: scale.stat-label, weight: "medium")[#c.label],
           )
         }),
@@ -312,8 +316,8 @@
     {
       // accent hairline across the top
       block(width: 100%, height: 6pt, fill: t.accent, radius: (top: 22pt))
-      block(inset: 14pt, {
-        text(fill: t.ink, size: 34pt, weight: 800, font: (fonts.display, fonts.text))[#title]
+      block(inset: 12pt, {
+        text(fill: t.ink, size: 31pt, weight: 800, font: (fonts.display, fonts.text))[#title]
         v(12pt)
         grid(
           columns: (1fr,) * cells.len(),
@@ -378,13 +382,13 @@
     box(width: title-width, {
       text(fill: t.ink, size: scale.title, weight: 800, font: (fonts.display, fonts.text))[#title]
       if subtitle != none {
-        v(13pt)
+        v(11pt)
         text(fill: t.body, size: scale.subtitle, weight: "regular")[#subtitle]
       }
-      v(20pt)
+      v(15pt)
       __render-authors(authors, affiliations, t)
       if affiliations.len() > 0 {
-        v(9pt)
+        v(7pt)
         __render-affils(affiliations, t)
       }
     })
