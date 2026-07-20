@@ -93,7 +93,7 @@
   align: top,
   // LEFT: the combined day-vs-night vertical space-use figure (results hero)
   figure-card(
-    image("figures/spaceuse_vert_dark.svg"),
+    image("figures/spaceuse_vert.svg"),
     caption: cap[Space use — day vs night.][Eel density concentrates across a
       confluence at night — ≈3× denser than midday — and disperses by day.],
   ),
