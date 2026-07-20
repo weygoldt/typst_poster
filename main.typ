@@ -19,7 +19,8 @@
     "MPEG, Belém",
   ),
   hero: image("figures/hero_crop.png"),
-  hero-height: 205mm,
+  hero-height: 240mm,
+  title-width: 52%,
   footer-left: [ICN 2026 · Principles of communication in social groups],
   footer-right: [patrick.weygoldt\@uni-tuebingen.de · #hl[eeltracker]],
 )
@@ -30,7 +31,15 @@
 #grid(
   columns: (1fr, 1fr, 1fr),
   column-gutter: 40pt,
-  dek[Assumed a solitary hunter\ — found living in groups.],
+  align: top,
+  stat-row(
+    label: "Dataset at a glance",
+    cols: 2,
+    (value: [≈70],    label: "rec. days"),
+    (value: [≈14 TB], label: "raw data"),
+    (value: [8+8],    label: "grids / lines"),
+    (value: [16],     label: "sites"),
+  ),
   [
     Electric eels (#emph[Electrophorus voltai]) are iconic Neotropical predators
     #cite(<desantana2019>), yet long assumed solitary — despite reports of
@@ -47,7 +56,7 @@
 = Methods
 
 #grid(
-  columns: (1fr, 1fr),
+  columns: (0.92fr, 1.04fr, 1.04fr),
   column-gutter: 40pt,
   align: top,
   [
@@ -55,21 +64,11 @@
       continuously across six days and nights.]
     #keypoint("Deployment.")[16 sites on two rivers of the southern Guyana
       Shield — grids at confluences, lines in side streams.]
-  ],
-  [
     #keypoint("EODs as intrinsic tags.")[Waveform & timing features separate
       overlapping emitters and link pulses into tracks.]
     #keypoint("Physics-informed localisation.")[Field simulations over electrode
       geometries and eel poses infer positions with uncertainty.]
   ],
-)
-
-#v(10pt)
-
-#grid(
-  columns: (1fr, 1fr, 1fr),
-  column-gutter: 40pt,
-  align: horizon,
   figure-card(
     image("figures/deployment_dark.svg"),
     caption: cap[Deployment scheme.][Grids at confluences; lines span side
@@ -79,14 +78,6 @@
     image("figures/pipeline_dark.svg"),
     caption: cap[Per-pulse pipeline.][Detect → classify → localise → track — a
       position and tracklet per discharge.],
-  ),
-  stat-row(
-    label: "Dataset at a glance",
-    cols: 2,
-    (value: [≈70],    label: "rec. days"),
-    (value: [≈14 TB], label: "raw data"),
-    (value: [8+8],    label: "grids / lines"),
-    (value: [16],     label: "sites"),
   ),
 )
 
@@ -151,7 +142,7 @@
   {
     subhead[References]
     v(6pt)
-    bibliography("references.bib", title: none, style: "ieee")
+    bibliography("references.bib", title: none, style: "poster.csl")
   },
   {
     subhead[Acknowledgements]

@@ -354,7 +354,8 @@
       underline(offset: 5pt, stroke: 1pt + t.accent)[#a.name]
     } else { a.name }
     let marks = a.at("affil", default: ())
-    name + super(text(size: 0.74em, fill: t.accent)[#marks.map(str).join(",")])
+    // box each author so a multi-word name never breaks across lines
+    box(name + super(text(size: 0.74em, fill: t.accent)[#marks.map(str).join(",")]))
   })
   parts.join(text(fill: t.faint)[#"  ·  "])
 }

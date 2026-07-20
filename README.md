@@ -79,8 +79,8 @@ numbered `01 / 02 / 03` section headers automatically.
 | `authors` | `()` | array of `(name: str, affil: (int,), corresponding: bool)` |
 | `affiliations` | `()` | array of strings; numbered `¹²³…` to match `affil` markers |
 | `hero` | `none` | `image(..)` banner; if `none`, a clean title band is used |
-| `hero-height` | `335mm` | height of the hero band (the example uses `205mm`) |
-| `title-width` | `66%` | width of the title/author column over the hero |
+| `hero-height` | `335mm` | height of the hero band (the example uses `240mm`) |
+| `title-width` | `66%` | width of the title/author column over the hero (narrow it to wrap the title onto more lines and keep hero art clear on the right) |
 | `theme` | `dark-theme` | palette dict (`dark-theme` / `light-theme` / your own) |
 | `accent` | `none` | shortcut to override just the accent color |
 | `side` | `46mm` | left/right page margin (hero bleeds past it) |
@@ -156,7 +156,10 @@ The palette is a dict of color *roles* (`bg`, `surface`, `surface-2`, `border`,
 
 Standard Typst: `#cite(<key>)` in text, and `#bibliography("references.bib")`
 where you want the list (styled for dark mode automatically). Any CSL/Hayagriva
-style works — the example uses `style: "ieee"`.
+style works; the example ships **`poster.csl`** — a compact style that renders
+each entry as a one-liner (first author + year + short title + journal
+abbreviation), ideal for a poster. Use a full style like `"ieee"` for verbose
+references.
 
 ## Dark-mode figures
 
@@ -194,6 +197,7 @@ the real `typst compile`.
 main.typ              the worked example (edit this for your poster)
 template/poster.typ   the design system — components + the poster() show-rule
 references.bib        example bibliography
+poster.csl            compact one-line citation style (first author, year, title, journal)
 figures/              example figures + darken_svgs.py (dark-mode light SVGs)
 build.sh              compile + preview + measure helper
 ```
