@@ -25,10 +25,10 @@
 //  or just override the accent with `poster(accent:)`.
 // -----------------------------------------------------------------------------
 #let dark-theme = (
-  bg:         rgb("#131217"), // cool near-black canvas
-  surface:    rgb("#1b1a21"), // panels / cards
-  surface-2:  rgb("#232129"), // insets, stat block
-  border:     rgb("#34323f"), // hairlines (just visible)
+  bg:         rgb("#000000"), // true black canvas (print-black, blends with maps)
+  surface:    rgb("#0e0e13"), // panels / cards (matches dark-figure backgrounds)
+  surface-2:  rgb("#17171d"), // insets, stat block
+  border:     rgb("#2c2c35"), // hairlines (just visible on black)
   ink:        rgb("#f3f0e9"), // titles / headings (warm white)
   body:       rgb("#c9c6d1"), // running text
   muted:      rgb("#918e9c"), // captions, secondary
@@ -122,7 +122,9 @@
     if v < 10 { "0" + str(v) } else { str(v) }
   } else if number == none { none } else { number }
 
-  block(width: 100%, above: 0.66em, below: 0.46em, {
+  // Big beat BEFORE a header (separates sections); tight gap AFTER it
+  // (couples the header to its content).
+  block(width: 100%, above: 0.82em, below: 0.28em, {
     grid(
       columns: (auto, 1fr),
       align: (left + horizon, left + horizon),
@@ -132,7 +134,7 @@
       } else { [] },
       text(fill: t.ink, size: scale.section, weight: 800, font: (fonts.display, fonts.text))[#title],
     )
-    v(0.26em)
+    v(0.2em)
     line(length: 100%, stroke: 1.4pt + t.border)
   })
 }
@@ -175,36 +177,46 @@
 #let figure-card(
   img,
   caption: none,
+  boxed: false,
   paper: false,
   fill: auto,
-  inset: 18pt,
-  radius: 20pt,
+  inset: 14pt,
+  radius: 18pt,
   pad: auto,
 ) = context {
   let t = palette()
-  let card-fill = if fill != auto { fill } else if paper { t.paper } else { t.surface }
-  let img-pad = if pad != auto { pad } else if paper { 15pt } else { 0pt }
-  block(
-    width: 100%,
-    fill: card-fill,
-    inset: inset,
-    radius: radius,
-    stroke: if paper { none } else { 1pt + t.border },
-    breakable: false,
-    {
-      block(width: 100%, radius: 10pt, clip: true, inset: img-pad, fill: none, {
-        set image(width: 100%)
-        img
-      })
-      if caption != none {
-        v(if paper { 10pt } else { 12pt })
-        set par(leading: 0.5em)
-        __on-paper.update(paper)
-        caption
-        __on-paper.update(false)
-      }
-    },
-  )
+  let is-card = boxed or paper or (fill != auto)
+  let caption-block = {
+    if caption != none {
+      v(if is-card { 9pt } else { 12pt })
+      set par(leading: 0.5em)
+      __on-paper.update(paper)
+      caption
+      __on-paper.update(false)
+    }
+  }
+  if not is-card {
+    // BARE (default): the figure sits directly on the canvas, caption below —
+    // no panel. Best for dark-background figures on a dark poster.
+    block(width: 100%, breakable: false, {
+      block(width: 100%, { set image(width: 100%); img })
+      caption-block
+    })
+  } else {
+    // Boxed / paper tile.
+    let card-fill = if fill != auto { fill } else if paper { t.paper } else { t.surface }
+    let img-pad = if pad != auto { pad } else if paper { 15pt } else { 0pt }
+    block(
+      width: 100%, fill: card-fill, inset: inset, radius: radius,
+      stroke: if paper { none } else { 1pt + t.border }, breakable: false,
+      {
+        block(width: 100%, radius: 10pt, clip: true, inset: img-pad, fill: none, {
+          set image(width: 100%); img
+        })
+        caption-block
+      },
+    )
+  }
 }
 
 // Bold-lead caption helper: #cap[Lead phrase][the rest of the sentence.]
@@ -221,7 +233,7 @@
 // A key point with an accent-bold lead term (Methods-style list item).
 #let keypoint(lead, body) = context {
   let t = palette()
-  block(below: 0.92em, {
+  block(below: 0.74em, {
     text(fill: t.ink, weight: 700)[#lead]
     h(0.4em)
     text(fill: t.body)[#body]
@@ -254,9 +266,12 @@
 //  STAT ROW — Apple-keynote "at a glance" numbers on one inset panel.
 //  #stat-row((value: "~70", label: "rec. days"), (value: "16", label: "sites"))
 // -----------------------------------------------------------------------------
-#let stat-row(..items, label: none, fill: auto) = context {
+// `cols` sets how many stats sit per row (default: all on one row). Use
+// `cols: 2` for a compact 2×2 block that fits in a one-third column.
+#let stat-row(..items, label: none, fill: auto, cols: auto) = context {
   let t = palette()
   let cells = items.pos()
+  let ncol = if cols == auto { cells.len() } else { cols }
   block(
     width: 100%,
     fill: if fill == auto { t.surface-2 } else { fill },
@@ -264,10 +279,11 @@
     radius: 20pt,
     stroke: 1pt + t.border,
     {
-      if label != none { eyebrow(label); v(13pt) }
+      if label != none { eyebrow(label); v(15pt) }
       grid(
-        columns: (1fr,) * cells.len(),
+        columns: (1fr,) * ncol,
         column-gutter: 26pt,
+        row-gutter: 22pt,
         ..cells.map(c => {
           stack(
             spacing: 9pt,
@@ -295,10 +311,10 @@
     inset: 0pt,
     {
       // accent hairline across the top
-      block(width: 100%, height: 7pt, fill: t.accent, radius: (top: 22pt))
-      block(inset: 22pt, {
-        text(fill: t.ink, size: scale.section, weight: 800, font: (fonts.display, fonts.text))[#title]
-        v(14pt)
+      block(width: 100%, height: 6pt, fill: t.accent, radius: (top: 22pt))
+      block(inset: 14pt, {
+        text(fill: t.ink, size: 34pt, weight: 800, font: (fonts.display, fonts.text))[#title]
+        v(12pt)
         grid(
           columns: (1fr,) * cells.len(),
           column-gutter: 40pt,
@@ -485,8 +501,8 @@
 
   // Bibliography styled for dark mode.
   show bibliography: it => {
-    set text(size: scale.small, fill: t.muted)
-    set par(leading: 0.5em)
+    set text(size: 18pt, fill: t.muted)
+    set par(leading: 0.45em, spacing: 0.6em)
     it
   }
 

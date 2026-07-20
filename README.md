@@ -79,7 +79,7 @@ numbered `01 / 02 / 03` section headers automatically.
 | `authors` | `()` | array of `(name: str, affil: (int,), corresponding: bool)` |
 | `affiliations` | `()` | array of strings; numbered `¹²³…` to match `affil` markers |
 | `hero` | `none` | `image(..)` banner; if `none`, a clean title band is used |
-| `hero-height` | `335mm` | height of the hero band (the example uses `158mm`) |
+| `hero-height` | `335mm` | height of the hero band (the example uses `205mm`) |
 | `title-width` | `66%` | width of the title/author column over the hero |
 | `theme` | `dark-theme` | palette dict (`dark-theme` / `light-theme` / your own) |
 | `accent` | `none` | shortcut to override just the accent color |
@@ -103,11 +103,12 @@ All are exported from `template/poster.typ`.
 - `#stat-row(label: "…", (value: [≈70], label: "days"), …)` — the "at a glance"
   keynote number strip. (Note: in Typst markup `~` is a non-breaking space — use
   `≈` or a literal `#"~70"` for a tilde.)
-- `#figure-card(image(..), caption: cap[Lead.][rest.])` — a figure in a rounded
-  panel. **The image fills the card width**; control its size by the width of the
-  grid column you place it in. Pass **`paper: true`** for figures with a light /
-  white background so they render as clean white "paper" tiles (with a dark
-  caption) instead of clashing with the dark canvas.
+- `#figure-card(image(..), caption: cap[Lead.][rest.])` — a figure with a caption
+  below. **Bare by default** (no panel — the figure sits on the canvas), which
+  suits dark-background figures on the dark poster. The image fills the available
+  width, so control its size by the grid column you place it in. Pass
+  **`boxed: true`** for a bordered card, or **`paper: true`** for a light "paper"
+  tile (with a dark caption) when a figure has a light/white background.
 - `#cap[Bold lead.][muted remainder.]` — the standard bold-lead caption
   (auto-adapts to `paper:` cards).
 - `#keypoint("Lead.")[body]` — a methods-style list item with a bold lead term.
@@ -157,6 +158,17 @@ Standard Typst: `#cite(<key>)` in text, and `#bibliography("references.bib")`
 where you want the list (styled for dark mode automatically). Any CSL/Hayagriva
 style works — the example uses `style: "ieee"`.
 
+## Dark-mode figures
+
+On a black poster, light-background plots clash. `figures/darken_svgs.py` converts
+a light SVG to dark mode by inverting only its *grayscale* colors (backgrounds,
+axes, text) while leaving saturated data colors (magma, categorical, box fills)
+untouched — originals are kept as `<name>.svg`, output is `<name>_dark.svg`:
+
+```sh
+cd figures && python3 darken_svgs.py *.svg
+```
+
 ---
 
 ## Fitting one page
@@ -182,6 +194,6 @@ the real `typst compile`.
 main.typ              the worked example (edit this for your poster)
 template/poster.typ   the design system — components + the poster() show-rule
 references.bib        example bibliography
-figures/              example figures (swap in your own)
+figures/              example figures + darken_svgs.py (dark-mode light SVGs)
 build.sh              compile + preview + measure helper
 ```
