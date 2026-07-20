@@ -116,7 +116,8 @@ All are exported from `template/poster.typ`.
 - `#dek[One-line hook]` — an accent lead-in / dek under a section head.
 - `#pull-stat("Label", [3×], [supporting line])` — a promoted big-number card.
 - `#take-home(title: "Take-home", (title: […], body: […]), …)` — the
-  accent-topped conclusions band.
+  accent-topped conclusions band; `cols:` sets points-per-row (e.g. `cols: 2`
+  for a 2×2 block in a narrow column).
 - `#card(body, fill: …, inset: …)` — a bare rounded panel.
 - `#hl[…]` / `#hl2[…]` — inline highlight in the primary / secondary accent.
 - `#eyebrow[label]` — small tracked all-caps label.

@@ -233,7 +233,7 @@
 // A key point with an accent-bold lead term (Methods-style list item).
 #let keypoint(lead, body) = context {
   let t = palette()
-  block(below: 0.58em, {
+  block(below: 1.05em, {
     text(fill: t.ink, weight: 700)[#lead]
     h(0.4em)
     text(fill: t.body)[#body]
@@ -304,9 +304,10 @@
 //  TAKE-HOME BAND — accent-topped panel with N short conclusions.
 //  #take-home(title: "Take-home", (title: "…", body: [ … ]), …)
 // -----------------------------------------------------------------------------
-#let take-home(..items, title: "Take-home") = context {
+#let take-home(..items, title: "Take-home", cols: auto) = context {
   let t = palette()
   let cells = items.pos()
+  let ncol = if cols == auto { cells.len() } else { cols }
   block(
     width: 100%,
     fill: t.surface,
@@ -316,12 +317,13 @@
     {
       // accent hairline across the top
       block(width: 100%, height: 6pt, fill: t.accent, radius: (top: 22pt))
-      block(inset: 12pt, {
-        text(fill: t.ink, size: 31pt, weight: 800, font: (fonts.display, fonts.text))[#title]
-        v(12pt)
+      block(inset: 24pt, {
+        text(fill: t.ink, size: 34pt, weight: 800, font: (fonts.display, fonts.text))[#title]
+        v(18pt)
         grid(
-          columns: (1fr,) * cells.len(),
+          columns: (1fr,) * ncol,
           column-gutter: 40pt,
+          row-gutter: 26pt,
           ..cells.map(c => {
             stack(
               spacing: 12pt,
