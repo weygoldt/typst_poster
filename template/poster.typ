@@ -299,7 +299,7 @@
       // descriptor sits in its own left column -> saves vertical space
       grid(
         columns: (auto, 1fr),
-        column-gutter: 30pt,
+        column-gutter: 48pt,
         align: (left + horizon, left + horizon),
         box(width: 104pt, eyebrow(label)),
         stats,
