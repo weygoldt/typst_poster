@@ -125,7 +125,7 @@
   // Rule sits ABOVE the header: a big beat then the rule separate this section
   // from the previous one, and a tight gap below groups the header with its
   // own content.
-  block(width: 100%, above: 1.15em, below: 0.42em, {
+  block(width: 100%, above: 1.15em, below: 0.7em, {
     line(length: 100%, stroke: 1.4pt + t.border)
     v(0.42em)
     grid(
@@ -326,8 +326,6 @@
     stroke: 1pt + t.border,
     inset: 0pt,
     {
-      // accent hairline across the top
-      block(width: 100%, height: 6pt, fill: t.accent, radius: (top: 22pt))
       block(inset: 24pt, {
         text(fill: t.ink, size: 34pt, weight: 800, font: (fonts.display, fonts.text))[#title]
         v(18pt)

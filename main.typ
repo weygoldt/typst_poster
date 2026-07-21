@@ -2,13 +2,13 @@
 
 #show: poster.with(
   title: [The secret social lives of electric eels],
-  subtitle: [Passive electric monitoring reveals nocturnal, group-living apex
-    predators in the rivers of the Guyana Shield],
+  subtitle: [Passive electric monitoring to track nocturnal, group-living apex
+    predators in Neotropical streams],
   authors: (
     (name: "Patrick Weygoldt",           affil: (1,),   corresponding: true),
     (name: "Sarah Eisele",               affil: (1,)),
-    (name: "Nonato Gomes Mendes Junior", affil: (3,)),
-    (name: "Douglas Bastos",             affil: (2, 3)),
+    (name: "Raimundo N. Gomes Mendes Júnior", affil: (2,)),
+    (name: "Douglas Bastos",             affil: (3,)),
     (name: "David de Santana",           affil: (4,)),
     (name: "Jan Benda",                  affil: (1,)),
   ),
@@ -46,15 +46,15 @@
     label: "Dataset at a glance",
     cols: 3,
     label-side: true,
-    value-size: 27pt,
+    value-size: 24pt,
     inset: 22pt,
     row-gutter: 15pt,
-    (value: [≈70],    label: "rec. days"),
-    (value: [≈14 TB], label: "raw data"),
-    (value: [8+8],    label: "grids / lines"),
-    (value: [16],     label: "sites"),
     (value: [2],      label: "rivers"),
-    (value: [≈13 M],  label: "eel EODs"),
+    (value: [14 TB], label: "raw data"),
+    (value: [16],     label: "rec. sites"),
+    (value: [70],    label: "cum. rec. days"),
+    (value: [8+8],    label: "grids / lines"),
+    (value: [13 M],  label: "eel EODs"),
   ),
 )
 
@@ -62,7 +62,7 @@
 = Methods
 
 #grid(
-  columns: (0.92fr, 1.04fr, 1.04fr),
+  columns: (1fr, 0.72fr, 0.72fr, 1.5fr),
   column-gutter: 40pt,
   align: top,
   [
@@ -72,9 +72,13 @@
     #keypoint("Physics-informed localisation.")[Field simulations infer eel positions with uncertainty.]
   ],
   figure-card(
-    image("figures/deployment_dark.svg"),
+    image("figures/deployment_poster_dark.svg"),
     caption: cap[Deployment scheme.][Grids at confluences; lines span side
       streams and the main river.],
+  ),
+  figure-card(
+    image("figures/grid1.png"),
+    caption: cap[Electrode grid.][4x4 electrodes, 180x180cm, fully collapsable],
   ),
   figure-card(
     image("figures/pipeline_dark.svg"),
