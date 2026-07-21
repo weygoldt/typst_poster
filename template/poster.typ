@@ -175,6 +175,10 @@
 // `paper: true` renders the figure on a light "paper" tile with a matching
 // dark caption — use it for figures with a light/white background so they read
 // as intentional white cards on the dark canvas rather than clashing with it.
+// `cap-above: true` places the caption ABOVE the image (message-first: the bold
+// lead reads as a headline the viewer sees before the plot — good for a scanned
+// poster). `cap-height` reserves a uniform caption height so plots still align
+// across a grid row despite unequal caption lengths (bare variant only).
 #let figure-card(
   img,
   caption: none,
@@ -184,6 +188,8 @@
   inset: 14pt,
   radius: 18pt,
   pad: auto,
+  cap-above: false,
+  cap-height: auto,
 ) = context {
   let t = palette()
   let is-card = boxed or paper or (fill != auto)
@@ -197,11 +203,24 @@
     }
   }
   if not is-card {
-    // BARE (default): the figure sits directly on the canvas, caption below —
-    // no panel. Best for dark-background figures on a dark poster.
+    // BARE (default): the figure sits directly on the canvas — caption below,
+    // or above when `cap-above`. Best for dark-background figures on a dark poster.
     block(width: 100%, breakable: false, {
+      if cap-above and caption != none {
+        // Anchor the caption to the BOTTOM of its reserved block so the heading
+        // sits tight to its own plot; the reserved slack becomes separation
+        // ABOVE (a clear gap from the previous row's plot).
+        block(width: 100%, height: cap-height, {
+          v(1fr)
+          set par(leading: 0.5em)
+          __on-paper.update(paper)
+          caption
+          __on-paper.update(false)
+        })
+        v(5pt)
+      }
       block(width: 100%, { set image(width: 100%); img })
-      caption-block
+      if not cap-above { caption-block }
     })
   } else {
     // Boxed / paper tile.
@@ -234,7 +253,7 @@
 // A key point with an accent-bold lead term (Methods-style list item).
 #let keypoint(lead, body) = context {
   let t = palette()
-  block(below: 2.0em, {
+  block(below: 1.4em, {
     text(fill: t.ink, weight: 700)[#lead]
     h(0.4em)
     text(fill: t.body)[#body]
@@ -326,13 +345,13 @@
     stroke: 1pt + t.border,
     inset: 0pt,
     {
-      block(inset: 24pt, {
+      block(inset: 30pt, {
         text(fill: t.ink, size: 34pt, weight: 800, font: (fonts.display, fonts.text))[#title]
-        v(18pt)
+        v(24pt)
         grid(
           columns: (1fr,) * ncol,
           column-gutter: 40pt,
-          row-gutter: 26pt,
+          row-gutter: 36pt,
           ..cells.map(c => {
             stack(
               spacing: 12pt,
