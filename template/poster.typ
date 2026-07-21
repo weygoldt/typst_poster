@@ -122,9 +122,12 @@
     if v < 10 { "0" + str(v) } else { str(v) }
   } else if number == none { none } else { number }
 
-  // Big beat BEFORE a header (separates sections); tight gap AFTER it
-  // (couples the header to its content).
-  block(width: 100%, above: 1.6em, below: 0.34em, {
+  // Rule sits ABOVE the header: a big beat then the rule separate this section
+  // from the previous one, and a tight gap below groups the header with its
+  // own content.
+  block(width: 100%, above: 1.15em, below: 0.42em, {
+    line(length: 100%, stroke: 1.4pt + t.border)
+    v(0.42em)
     grid(
       columns: (auto, 1fr),
       align: (left + horizon, left + horizon),
@@ -134,8 +137,6 @@
       } else { [] },
       text(fill: t.ink, size: scale.section, weight: 800, font: (fonts.display, fonts.text))[#title],
     )
-    v(0.2em)
-    line(length: 100%, stroke: 1.4pt + t.border)
   })
 }
 
@@ -233,7 +234,7 @@
 // A key point with an accent-bold lead term (Methods-style list item).
 #let keypoint(lead, body) = context {
   let t = palette()
-  block(below: 1.05em, {
+  block(below: 2.0em, {
     text(fill: t.ink, weight: 700)[#lead]
     h(0.4em)
     text(fill: t.body)[#body]
@@ -300,7 +301,7 @@
         columns: (auto, 1fr),
         column-gutter: 30pt,
         align: (left + horizon, left + horizon),
-        box(width: 118pt, eyebrow(label)),
+        box(width: 104pt, eyebrow(label)),
         stats,
       )
     } else {
@@ -416,24 +417,25 @@
         set image(fit: "cover", width: 100%, height: 100%)
         hero
       }))
-      // left-dark scrim for legibility
+      // left-dark scrim: concentrated on the left (title legibility) and fully
+      // faded out by ~55% so the right side of the image stays vivid
       place(top + left, rect(
         width: 100%, height: hero-height,
         fill: gradient.linear(
           dir: ltr,
           (t.bg, 0%),
-          (t.bg, 40%),
-          (t.bg.transparentize(55%), 66%),
+          (t.bg, 30%),
+          (t.bg.transparentize(100%), 55%),
           (t.bg.transparentize(100%), 100%),
         ),
       ))
-      // bottom-up scrim so the author line stays readable
+      // gentle bottom-up scrim so the author line stays readable
       place(bottom + left, rect(
-        width: 100%, height: 62%,
+        width: 100%, height: 52%,
         fill: gradient.linear(
           dir: ttb,
           (t.bg.transparentize(100%), 0%),
-          (t.bg.transparentize(25%), 100%),
+          (t.bg.transparentize(48%), 100%),
         ),
       ))
       // Bottom-anchored: the title sits low (matching the reference) and a
@@ -526,7 +528,7 @@
   // --- render ---
   __hero(title, subtitle, authors, affiliations, hero, hero-height, side, t, title-width)
 
-  block(width: 100%, inset: (x: side, top: 22pt, bottom: 14pt), {
+  block(width: 100%, inset: (x: side, top: 15pt, bottom: 12pt), {
     body
   })
 

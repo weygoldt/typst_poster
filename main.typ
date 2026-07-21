@@ -21,7 +21,7 @@
   hero: image("figures/hero_crop.png"),
   hero-height: 240mm,
   title-width: 52%,
-  footer-left: [ICN 2026 · Principles of communication in social groups],
+  footer-left: [ICN 2026 · Electric fish satellite meeting],
   footer-right: [patrick.weygoldt\@uni-tuebingen.de · #hl[eeltracker]],
 )
 
@@ -44,15 +44,17 @@
   ],
   stat-row(
     label: "Dataset at a glance",
-    cols: 2,
+    cols: 3,
     label-side: true,
-    value-size: 30pt,
+    value-size: 27pt,
     inset: 22pt,
-    row-gutter: 16pt,
+    row-gutter: 15pt,
     (value: [≈70],    label: "rec. days"),
     (value: [≈14 TB], label: "raw data"),
     (value: [8+8],    label: "grids / lines"),
     (value: [16],     label: "sites"),
+    (value: [2],      label: "rivers"),
+    (value: [≈13 M],  label: "eel EODs"),
   ),
 )
 
@@ -98,7 +100,7 @@
   ),
 )
 
-#v(42pt)
+#v(13pt)
 
 // supporting row: three plots
 #grid(
@@ -120,7 +122,7 @@
 )
 
 // ===================== TAKE-HOME + REFERENCES (two columns) =================
-#v(40pt)
+#v(14pt)
 
 #grid(
   columns: (1.2fr, 1fr),
@@ -150,5 +152,24 @@
       Fieldwork supported by INPA and MPEG; we thank the boat crews and local
       communities. Loggers & analysis pipeline: #hl[eeltracker]. Funded by the DFG.
     ]
+  },
+)
+
+// ============================ CALL TO ACTION ================================
+#v(10pt)
+
+#context block(
+  width: 100%,
+  fill: palette().accent.transparentize(90%),
+  stroke: (left: 4pt + palette().accent),
+  radius: 6pt,
+  inset: (x: 24pt, y: 15pt),
+  {
+    set text(size: scale.body)
+    text(fill: palette().accent, weight: 700)[Curious about the bigger picture?]
+    h(12pt)
+    text(fill: palette().body)[I'm also giving a talk in the
+      #emph[Principles of communication in social groups] symposium. Come along
+      for the story behind these data.]
   },
 )
