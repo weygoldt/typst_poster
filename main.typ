@@ -36,12 +36,12 @@
   align: horizon,
   [
     Electric eels (#emph[Electrophorus voltai]) are iconic Neotropical predators
-    #cite(<desantana2019>), yet long assumed solitary, despite recent reports of
+    #cite(<desantana2019>), yet long assumed solitary, despite reports of
     coordinated #hl[group hunting] #cite(<bastos2021>).
   ],
   [
     We built portable electrode loggers to eavesdrop on their electric organ
-    discharges (EODs) #cite(<catania2019>), plus software that pinpoints each
+    discharges (EODs) #cite(<bauer1979>), plus software that pinpoints each
     fish, even beyond the electrode arrays.
   ],
   stat-row(
@@ -80,7 +80,7 @@
   ),
   figure-card(
     image("figures/grid1.png"),
-    caption: cap[Electrode grid.][4×4 electrodes, 180×180 cm, fully collapsible and portable],
+    caption: cap[Electrode grid.][4×4 electrodes, 180×180 cm, fully collapsible],
   ),
   figure-card(
     image("figures/pipeline_poster_dark.svg"),
@@ -116,7 +116,7 @@
   figure-card(
     image("figures/hunting_diel_poster_dark.svg"),
     cap-above: true, cap-height: res-cap-h,
-    caption: cap[Nocturnal & crepuscular hunting.][Volley discharges associated with predation peak at dusk and through the night.],
+    caption: cap[Nocturnal & crepuscular.][Hunting peaks at dusk and through the night.],
   ),
   // --- row 2: space use + group size + a group-hunting event ---
   figure-card(
@@ -132,7 +132,7 @@
   figure-card(
     image("figures/event_site3_poster_dark.svg"),
     cap-above: true, cap-height: res-cap-h,
-    caption: cap[Coordinated hunting.][Multiple eels fire their discharges together in one sustained burst.],
+    caption: cap[A coordinated hunt.][Many eels fire their discharges together in one sustained, rapid burst.],
   ),
 )
 
@@ -149,11 +149,11 @@
     (title: [Diverse nocturnal community],
      body: [Eels signal into a rich nocturnal electric community, not an empty river.]),
     (title: [Night & dusk hunting],
-     body: [Hunting peaks at night and dusk, single fish move into small side streams to hunt.]),
+     body: [Hunting peaks at night and dusk, sometimes in small side streams.]),
     (title: [24/7 social confluences],
-     body: [Confluences are occupied around the clock by groups of electric eels.]),
+     body: [Confluence mouths are occupied around the clock by groups.]),
     (title: [Quantitative ethology],
-     body: [Hardware, physics-informed simulations & deep learning open a quantitative ethology of electric fishes.]),
+     body: [Hardware + physics-informed software open a quantitative ethology of electric fishes.]),
   ),
   // RIGHT: references, then the call-to-action, then a compact acknowledgement
   {
@@ -181,7 +181,7 @@
     // Compact acknowledgements — funder + fieldwork permits (usually required)
     // folded into one small line instead of a full section.
     context text(fill: palette().faint, size: scale.small)[
-      Funded by the DFG. Fieldwork under ICMBio permits, thanks to the boat
+      Funded by the DFG. Fieldwork under ICMBio permits — thanks to the boat
       crews and local communities.
     ]
   },
