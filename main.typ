@@ -41,7 +41,7 @@
   ],
   [
     We built portable electrode loggers to eavesdrop on their electric organ
-    discharges (EODs) #cite(<bauer1979>), plus software that pinpoints each
+    discharges (EODs), plus software that pinpoints each
     fish, even beyond the electrode arrays.
   ],
   stat-row(
@@ -106,7 +106,7 @@
   figure-card(
     image("figures/community_active_composition_poster_dark.svg"),
     cap-above: true, cap-height: res-cap-h,
-    caption: cap[Structured community.][Eels dominate the confluences; wave-type fish are commoner on the lines.],
+    caption: cap[Structured community.][Eels dominate the confluences; wave-type fish are common on the lines.],
   ),
   figure-card(
     image("figures/res_community_diel_poster_dark.svg"),
@@ -116,7 +116,7 @@
   figure-card(
     image("figures/hunting_diel_poster_dark.svg"),
     cap-above: true, cap-height: res-cap-h,
-    caption: cap[Nocturnal & crepuscular.][Hunting peaks at dusk and through the night.],
+    caption: cap[Nocturnal & crepuscular.][Hunting volleys primarily during twilight and nighttime.],
   ),
   // --- row 2: space use + group size + a group-hunting event ---
   figure-card(
